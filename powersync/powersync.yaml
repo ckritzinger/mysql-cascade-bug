@@ -1,0 +1,28 @@
+replication:
+  connections:
+    - type: mysql
+      uri: mysql://repl_user:repl_pass@mysql:3306/app
+
+storage:
+  type: mongodb
+  uri: mongodb://mongo:27017/powersync
+
+port: 8080
+
+sync_config:
+  path: sync-config.yaml
+
+client_auth:
+  # Dev-only shared secret (HS256). The runner signs tokens with the same key.
+  jwks:
+    keys:
+      - kty: oct
+        alg: HS256
+        kid: dev
+        k: FAtfnc3rm_jC12AgRIRjoQSYHMufRmkNNNOIZ4YWdnA
+  audience: ['powersync']
+
+system:
+  logging:
+    level: info
+    format: text

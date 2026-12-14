@@ -1,0 +1,23 @@
+config:
+  edition: 3
+
+streams:
+  # Global: every client gets every row. S1, S3, S4 + sentinel.
+  global:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM marker
+      - SELECT * FROM s1_lists
+      - SELECT * FROM s1_todos
+      - SELECT * FROM s3_lists
+      - SELECT * FROM s3_todos
+      - SELECT * FROM s4_lists
+      - SELECT * FROM s4_todos
+
+  # S2: child rows reach the client only via their parent list (owned by the user).
+  s2_lists:
+    auto_subscribe: true
+    query: SELECT * FROM s2_lists WHERE owner_id = auth.user_id()
+  s2_todos:
+    auto_subscribe: true
+    query: SELECT * FROM s2_todos WHERE list_id IN (SELECT id FROM s2_lists WHERE owner_id = auth.user_id())
